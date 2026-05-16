@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kirish</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Georgia, serif;
+        }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f3f3f3;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .blur {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #4f46e5;
+            filter: blur(180px);
+            opacity: 0.15;
+            animation: aylan 8s linear infinite;
+        }
+        
+        @keyframes aylan {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .box {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+        }
+        
+        h1 {
+            margin-bottom: 15px;
+            font-size: 35px;
+            color: #111827;
+        }
+        
+        p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 25px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            outline: none;
+            background: white;
+            color: #111;
+            font-size: 15px;
+        }
+        
+        input:focus {
+            border: 1px solid #4f46e5;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(90deg, #0f172a, #1e3a8a);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: scale(1.03);
+        }
+        
+        .error {
+            color: red;
+            margin-top: 15px;
+            display: none;
+            font-size: 14px;
+        }
+        
+        .site {
+            display: none;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .site h2 {
+            font-size: 60px;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        
+        .site p {
+            color: #555;
+            font-size: 18px;
+        }
+        
+        @media(max-width:500px) {
+            .box {
+                width: 90%;
+                padding: 25px;
+            }
+            .site h2 {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blur"></div>
+
+    <!-- LOGIN -->
+    <div class="box" id="loginBox">
+
+        <h1>Kirish</h1>
+
+        <p>
+            Ism, familiya, yosh, telefon nomer va qayerdan ekanligingizni kiriting.
+        </p>
+
+        <input type="text" id="ism" placeholder="Ismingiz">
+
+        <input type="text" id="familiya" placeholder="Familiyangiz">
+
+        <input type="number" id="yosh" placeholder="Yoshingiz">
+
+        <input type="tel" id="tel" placeholder="Telefon nomeringiz">
+
+        <input type="text" id="joy" placeholder="Qayerdansiz">
+
+        <button onclick="kirish()">Kirish</button>
+
+        <div class="error" id="error">
+            Barcha ma'lumotlarni to'ldiring!
+        </div>
+
+    </div>
+
+    <!-- XUSH KELIBSIZ -->
+    <div class="site" id="site">
+
+        <h2>Xush kelibsiz 😎</h2>
+        <p>Siz saytga o'tyapsiz...</p>
+
+    </div>
+
+    <script>
+        function kirish() {
+
+            let ism = document.getElementById("ism").value;
+            let familiya = document.getElementById("familiya").value;
+            let yosh = document.getElementById("yosh").value;
+            let tel = document.getElementById("tel").value;
+            let joy = document.getElementById("joy").value;
+
+            if (
+                ism.trim() !== "" &&
+                familiya.trim() !== "" &&
+                yosh.trim() !== "" &&
+                tel.trim() !== "" &&
+                joy.trim() !== ""
+            ) {
+
+                document.getElementById("loginBox").style.display = "none";
+
+                document.getElementById("site").style.display = "block";
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "https://biggers.netlify.app";
+
+                }, 5000);
+
+            } else {
+
+                document.getElementById("error").style.display = "block";
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
